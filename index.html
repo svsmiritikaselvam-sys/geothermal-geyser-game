@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VENT-STEAM BELLOWS — Level 1</title>
+  <title>VENT-STEAM BELLOWS</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="game-shell">
+  <div class="game-shell mode-level1" id="game-shell">
     <!-- Top HUD: Educational Instrumentation -->
     <header class="hud-bar" aria-label="Forge Telemetry HUD">
-      <!-- Left Hearth Temperature Bar -->
-      <section class="hud-card temp-card" aria-label="West Hearth Temperature">
+      <!-- LEVEL 1: Left Hearth Temperature Bar -->
+      <section class="hud-card temp-card" data-mode="level1" aria-label="West Hearth Temperature">
         <div class="hud-card-header">
           <span class="hud-label">WEST HEARTH</span>
           <span class="hud-value" id="temp1-value">650°C</span>
@@ -27,8 +27,8 @@
         </div>
       </section>
 
-      <!-- Battery 1 Indicator -->
-      <section class="hud-card battery-card" aria-label="Steam Battery Cell A">
+      <!-- LEVEL 1: Battery 1 Indicator -->
+      <section class="hud-card battery-card" data-mode="level1" aria-label="Steam Battery Cell A">
         <div class="hud-card-header">
           <span class="hud-label">CELL A</span>
           <span class="hud-value" id="bat1-value">80%</span>
@@ -45,6 +45,25 @@
         </div>
         <div class="hud-subrow">
           <span class="battery-hint" id="bat1-status">GEYSER LINK</span>
+        </div>
+      </section>
+
+      <!-- LEVEL 2: Health & Frozen Chambers Card -->
+      <section class="hud-card l2-health-card" data-mode="level2" aria-label="Explorer Health and Chambers">
+        <div class="hud-card-header">
+          <span class="hud-label">SUIT HEALTH</span>
+          <span class="hud-value" id="l2-health-value">100%</span>
+        </div>
+        <div class="temp-track health-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" id="l2-health-track">
+          <div class="health-fill" id="l2-health-fill"></div>
+        </div>
+        <div class="hud-subrow l2-chambers-row">
+          <span class="hud-label">CHAMBERS <strong id="l2-chambers-count">0/3</strong></span>
+          <div class="chamber-pips" aria-label="Chamber Activation Status">
+            <span class="chamber-pip" id="l2-pip-0" title="West Chamber">1</span>
+            <span class="chamber-pip" id="l2-pip-1" title="Apex Chamber">2</span>
+            <span class="chamber-pip" id="l2-pip-2" title="East Chamber">3</span>
+          </div>
         </div>
       </section>
 
@@ -67,6 +86,7 @@
         <div class="telemetry-stats">
           <div class="level-tag-row">
             <span class="level-badge" id="hud-level-badge">LEVEL 1</span>
+            <button class="icon-btn l2-only-btn" id="btn-pause" type="button" title="Pause Game" aria-label="Pause Game">⏸</button>
             <button class="icon-btn" id="btn-mute" type="button" title="Toggle Sound" aria-label="Toggle Sound">🔊</button>
             <button class="icon-btn" id="btn-hud-menu" type="button" title="Main Menu" aria-label="Main Menu">☰</button>
           </div>
@@ -82,7 +102,7 @@
           </div>
           <div class="hold-meter-wrap">
             <div class="hold-label-row">
-              <span>STABILITY HOLD</span>
+              <span id="hold-label-name">STABILITY HOLD</span>
               <span id="hold-timer-text">0.0 / 30.0s</span>
             </div>
             <div class="hold-track">
@@ -92,8 +112,30 @@
         </div>
       </section>
 
-      <!-- Battery 2 Indicator -->
-      <section class="hud-card battery-card" aria-label="Steam Battery Cell B">
+      <!-- LEVEL 2: Energy Cells & Valves Card -->
+      <section class="hud-card l2-energy-card" data-mode="level2" aria-label="Energy Cells and Valves">
+        <div class="hud-card-header">
+          <span class="hud-label">ENERGY CELLS</span>
+          <span class="hud-value energy-num" id="l2-energy-value">0</span>
+        </div>
+        <div class="l2-metrics-grid">
+          <div class="l2-mini-box">
+            <span class="mini-label">STEAM VALVES</span>
+            <span class="mini-val" id="l2-valves-value">0 / 3</span>
+          </div>
+          <div class="l2-mini-box">
+            <span class="mini-label">OPTIMAL PSI</span>
+            <span class="mini-val" id="l2-optimal-range">45–85</span>
+          </div>
+        </div>
+        <div class="hud-subrow">
+          <span class="status-pill" id="l2-pressure-status">OPTIMAL</span>
+          <span class="target-hint" id="l2-leak-status">0 Leaks</span>
+        </div>
+      </section>
+
+      <!-- LEVEL 1: Battery 2 Indicator -->
+      <section class="hud-card battery-card" data-mode="level1" aria-label="Steam Battery Cell B">
         <div class="hud-card-header">
           <span class="hud-label">CELL B</span>
           <span class="hud-value" id="bat2-value">80%</span>
@@ -113,8 +155,8 @@
         </div>
       </section>
 
-      <!-- Right Hearth Temperature Bar -->
-      <section class="hud-card temp-card" aria-label="East Hearth Temperature">
+      <!-- LEVEL 1: Right Hearth Temperature Bar -->
+      <section class="hud-card temp-card" data-mode="level1" aria-label="East Hearth Temperature">
         <div class="hud-card-header">
           <span class="hud-label">EAST HEARTH</span>
           <span class="hud-value" id="temp2-value">650°C</span>
@@ -137,10 +179,18 @@
 
       <!-- Quick Controls Bar -->
       <div class="controls-ribbon" aria-label="Controls Guide">
-        <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or <kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> Move</span>
-        <span><kbd>Space</kbd> or <kbd>Click</kbd> Compress Bellows</span>
-        <span>Stand near erupting geysers to recharge <strong>Cell A</strong> &amp; <strong>Cell B</strong></span>
-        <button class="ribbon-btn" id="btn-hud-restart" type="button">↻ Restart</button>
+        <span data-mode="level1"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or <kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> Move</span>
+        <span data-mode="level1"><kbd>Space</kbd> or <kbd>Click</kbd> Compress Bellows</span>
+        <span data-mode="level1">Stand near erupting geysers to recharge <strong>Cell A</strong> &amp; <strong>Cell B</strong></span>
+
+        <span data-mode="level2"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / Arrows Move</span>
+        <span data-mode="level2"><kbd>Space</kbd> Compress Bellows &amp; Thaw Chambers</span>
+        <span data-mode="level2">Step on <strong>Valves</strong>, collect <strong>Cells</strong>, dodge <strong>Ice</strong></span>
+
+        <div class="ribbon-actions">
+          <button class="ribbon-btn l2-only-btn" id="btn-ribbon-pause" type="button">⏸ Pause</button>
+          <button class="ribbon-btn" id="btn-hud-restart" type="button">↻ Restart</button>
+        </div>
       </div>
 
       <!-- Main Menu Overlay -->
@@ -178,11 +228,67 @@
 
           <div class="level-selector-preview">
             <span class="level-chip active">Level 1: Twin Forge Vents</span>
-            <span class="level-chip locked" title="Coming in future updates">Levels 2–10: Coming Soon</span>
+            <span class="level-chip cryo">Level 2: Frozen Geyser Challenge</span>
+            <span class="level-chip locked" title="Coming in future updates">Levels 3–10: Coming Soon</span>
           </div>
 
           <div class="overlay-actions">
             <button class="btn btn-primary" id="btn-start-level1" type="button">Start Level 1</button>
+            <button class="btn btn-cryo" id="btn-select-level2" type="button">Level 2: Frozen Geyser</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Level 2 Title Screen Overlay -->
+      <div class="overlay" id="screen-level2-title" role="dialog" aria-modal="true" aria-labelledby="l2-title">
+        <div class="overlay-card l2-title-card">
+          <div class="eyebrow cryo-text">LEVEL 2 · DIFFICULTY: MEDIUM · TIME LIMIT: 60s</div>
+          <h2 id="l2-title">FROZEN GEYSER CHALLENGE</h2>
+          <p class="subtitle">
+            Sub-zero frost has sealed three geothermal pressure chambers! Thaw them with steam pressure before time or pressure runs out.
+          </p>
+
+          <div class="mission-grid">
+            <div class="mission-item">
+              <div class="mission-icon">❄️</div>
+              <div>
+                <strong>Activate 3 Frozen Chambers</strong>
+                <p>Move with <b>WASD / Arrows</b> near each chamber and press <b>Spacebar</b> to compress the bellows and thaw it.</p>
+              </div>
+            </div>
+            <div class="mission-item">
+              <div class="mission-icon">⚙️</div>
+              <div>
+                <strong>Open Steam Valves &amp; Seal Leaks</strong>
+                <p>Activate the 3 <b>Steam Valves</b> to boost pressure into the optimal <b>45–85 PSI</b> range and stop leaks.</p>
+              </div>
+            </div>
+            <div class="mission-item">
+              <div class="mission-icon">⚡</div>
+              <div>
+                <strong>Dodge Ice &amp; Collect Energy Cells</strong>
+                <p>Avoid moving <b>Ice Obstacles</b> (protects Health) and gather glowing <b>Geothermal Energy Cells</b>.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="overlay-actions">
+            <button class="btn btn-cryo" id="btn-start-level2" type="button">Start Level 2</button>
+            <button class="btn btn-secondary" id="btn-l2title-menu" type="button">Main Menu</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pause Overlay -->
+      <div class="overlay" id="screen-pause" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+        <div class="overlay-card pause-card">
+          <div class="eyebrow">SIMULATION PAUSED</div>
+          <h2 id="pause-title">Game Paused</h2>
+          <p class="subtitle">Take a breather—pressure and timer are frozen while paused.</p>
+          <div class="overlay-actions">
+            <button class="btn btn-primary" id="btn-pause-resume" type="button">Resume</button>
+            <button class="btn btn-secondary" id="btn-pause-restart" type="button">Restart Level</button>
+            <button class="btn btn-secondary" id="btn-pause-menu" type="button">Main Menu</button>
           </div>
         </div>
       </div>
@@ -222,10 +328,45 @@
         </div>
       </div>
 
+      <!-- Level 2 Completion Overlay -->
+      <div class="overlay" id="screen-complete-l2" role="dialog" aria-modal="true" aria-labelledby="complete-l2-title">
+        <div class="overlay-card complete-card l2-complete-card">
+          <div class="eyebrow success-text">CRYO-VENTS RESTORED</div>
+          <h2 id="complete-l2-title">LEVEL 2 COMPLETE!</h2>
+          <p class="subtitle">
+            All three frozen geothermal chambers were activated and stabilized at optimal pressure!
+          </p>
+
+          <div class="results-grid">
+            <div class="result-stat">
+              <span class="result-label">FINAL SCORE</span>
+              <span class="result-value" id="complete-l2-score">0</span>
+            </div>
+            <div class="result-stat">
+              <span class="result-label">ELAPSED TIME</span>
+              <span class="result-value" id="complete-l2-time">00:00</span>
+            </div>
+            <div class="result-stat">
+              <span class="result-label">ENERGY COLLECTED</span>
+              <span class="result-value" id="complete-l2-energy">0</span>
+            </div>
+          </div>
+
+          <div class="edu-note">
+            <strong>Science Takeaway:</strong> Sealing steam leaks and opening pressure valves maintains steady manifold pressure so thermal energy can thaw frozen chambers efficiently!
+          </div>
+
+          <div class="overlay-actions">
+            <button class="btn btn-cryo" id="btn-complete-l2-restart" type="button">Play Level 2 Again</button>
+            <button class="btn btn-secondary" id="btn-complete-l2-menu" type="button">Main Menu</button>
+          </div>
+        </div>
+      </div>
+
       <!-- Game Over Overlay -->
       <div class="overlay" id="screen-gameover" role="dialog" aria-modal="true" aria-labelledby="gameover-title">
         <div class="overlay-card gameover-card">
-          <div class="eyebrow danger-text">HEARTH EXTINGUISHED</div>
+          <div class="eyebrow danger-text" id="gameover-eyebrow">HEARTH EXTINGUISHED</div>
           <h2 id="gameover-title">Forge Cooled to 0°C!</h2>
           <p class="subtitle" id="gameover-reason">
             One of the forge hearths lost all thermal energy. Pump the bellows sooner to keep air pressure flowing!
@@ -237,11 +378,11 @@
               <span class="result-value" id="gameover-score">0</span>
             </div>
             <div class="result-stat">
-              <span class="result-label">SURVIVED</span>
+              <span class="result-label" id="gameover-stat2-label">SURVIVED</span>
               <span class="result-value" id="gameover-time">00:00</span>
             </div>
             <div class="result-stat">
-              <span class="result-label">BEST HOLD</span>
+              <span class="result-label" id="gameover-stat3-label">BEST HOLD</span>
               <span class="result-value" id="gameover-hold">0.0s</span>
             </div>
           </div>

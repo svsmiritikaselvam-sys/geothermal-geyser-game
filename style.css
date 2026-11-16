@@ -53,6 +53,24 @@ body {
   align-items: stretch;
 }
 
+/* Mode-based HUD & Ribbon Visibility (keeps Level 1 layout 100% intact) */
+.game-shell.mode-level1 [data-mode="level2"],
+.game-shell.mode-level1 .l2-only-btn {
+  display: none !important;
+}
+
+.game-shell.mode-level2 [data-mode="level1"] {
+  display: none !important;
+}
+
+.game-shell.mode-level2 .hud-bar {
+  grid-template-columns: 1.35fr 1.65fr 1.35fr;
+}
+
+.game-shell.mode-level2 .hud-card {
+  border-color: rgba(102, 224, 255, 0.35);
+}
+
 .hud-card {
   background: linear-gradient(180deg, rgba(28, 37, 54, 0.96), rgba(16, 22, 33, 0.96));
   border: 1.5px solid var(--border-dim);
@@ -682,8 +700,120 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
+.btn-cryo {
+  background: linear-gradient(180deg, #5ff3ff 0%, #1698b8 100%);
+  color: #051b24;
+  box-shadow: 0 6px 20px rgba(40, 200, 235, 0.38);
+}
+
+.cryo-text {
+  color: #66e8ff;
+}
+
+.level-chip.cryo {
+  background: rgba(56, 228, 209, 0.16);
+  border-color: #4be2ff;
+  color: #9bf6ff;
+}
+
+/* Level 2 HUD Cards */
+.health-track {
+  height: 16px;
+}
+
+.health-fill {
+  height: 100%;
+  width: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff4757 0%, #44e37c 100%);
+  box-shadow: 0 0 10px rgba(68, 227, 124, 0.5);
+  transition: width 0.1s linear;
+}
+
+.health-fill.low {
+  background: linear-gradient(90deg, #c01e2e, #ff5b69);
+  box-shadow: 0 0 10px rgba(255, 71, 87, 0.65);
+}
+
+.l2-chambers-row {
+  margin-top: 8px;
+}
+
+.l2-chambers-row strong {
+  color: #9ff7ff;
+  font-family: var(--font-mono);
+}
+
+.chamber-pips {
+  display: flex;
+  gap: 6px;
+}
+
+.chamber-pip {
+  width: 22px;
+  height: 20px;
+  border-radius: 6px;
+  background: rgba(120, 195, 235, 0.12);
+  border: 1px solid rgba(120, 210, 255, 0.35);
+  color: #8ccae6;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  transition: all 0.2s ease;
+}
+
+.chamber-pip.active {
+  background: linear-gradient(180deg, #6cffb3, #23bd6d);
+  border-color: #9fffcc;
+  color: #072214;
+  box-shadow: 0 0 10px rgba(68, 227, 124, 0.6);
+}
+
+.energy-num {
+  color: #5cf5e6;
+}
+
+.l2-metrics-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.l2-mini-box {
+  background: rgba(9, 14, 24, 0.78);
+  border: 1px solid rgba(102, 224, 255, 0.16);
+  border-radius: 7px;
+  padding: 4px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mini-label {
+  font-size: 0.6rem;
+  color: var(--text-muted);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.mini-val {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #d9fbff;
+}
+
+.ribbon-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
 @media (max-width: 960px) {
-  .hud-bar {
+  .hud-bar,
+  .game-shell.mode-level2 .hud-bar {
     grid-template-columns: 1fr 1fr;
   }
   .center-cluster {
