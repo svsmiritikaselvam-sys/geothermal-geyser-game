@@ -142,13 +142,44 @@
           linkedBatteryIndex: -1
         }
       ]
+    },
+
+    3: {
+      id: 3,
+      mode: "geyser",
+      name: "Geyser Bellows",
+      difficulty: "Medium",
+      initialPressure: 36,
+      maxPressure: 100,
+      targetMinPressure: 50,
+      targetMaxPressure: 78,
+      pressureDecayRate: 3.4,
+      geyserChargeRate: 9.5, // % per second when pressure is in target 50–78 PSI
+      playerSpawn: { x: 250, y: 425 },
+      walkBounds: { minX: 90, maxX: 1030, minY: 235, maxY: 565 },
+      bellowsPos: { x: 315, y: 425 },
+      geyserPos: { x: 855, y: 395 },
+      reliefValvePos: { x: 580, y: 520 },
+      shutter: { x: 580, y: 405, openDuration: 3.6, closedDuration: 1.9 },
+      obstacles: [
+        { id: "crust-1", x: 465, y: 300, vx: 0, vy: 115, minX: 465, maxX: 465, minY: 255, maxY: 485, radius: 21 },
+        { id: "crust-2", x: 705, y: 485, vx: 0, vy: -115, minX: 705, maxX: 705, minY: 255, maxY: 485, radius: 21 }
+      ],
+      crystalSpawnPoints: [
+        { x: 455, y: 515 },
+        { x: 705, y: 295 },
+        { x: 580, y: 275 },
+        { x: 180, y: 305 }
+      ]
     }
-    // Future levels (3–10) can be registered here without rebuilding the engine.
+    // Future levels (4–10) can be registered here without rebuilding the engine.
   };
 
   const GAME_STATES = {
     MENU: "MENU",
     LEVEL2_TITLE: "LEVEL2_TITLE",
+    LEVEL3_TITLE: "LEVEL3_TITLE",
+    LEVEL4_SOON: "LEVEL4_SOON",
     PLAYING: "PLAYING",
     PAUSED: "PAUSED",
     LEVEL_COMPLETE: "LEVEL_COMPLETE",
@@ -764,6 +795,7 @@
       this.valves = [];
       this.iceObstacles = [];
       this.energyCells = [];
+      this.l3 = null;
       this.player = null;
 
       this.airPressure = 0;
@@ -829,6 +861,16 @@
         l2PressureStatus: document.getElementById("l2-pressure-status"),
         l2LeakStatus: document.getElementById("l2-leak-status"),
 
+        l3GeyserVal: document.getElementById("l3-geyser-value"),
+        l3GeyserFill: document.getElementById("l3-geyser-fill"),
+        l3GeyserTrack: document.getElementById("l3-geyser-track"),
+        l3StrokeStatus: document.getElementById("l3-stroke-status"),
+        l3StrokePct: document.getElementById("l3-stroke-pct"),
+        l3ShutterStatus: document.getElementById("l3-shutter-status"),
+        l3StrokesVal: document.getElementById("l3-strokes-value"),
+        l3PressureStatus: document.getElementById("l3-pressure-status"),
+        l3CrystalsStatus: document.getElementById("l3-crystals-status"),
+
         pressureArc: document.getElementById("pressure-arc"),
         pressureNeedle: document.getElementById("pressure-needle"),
         pressureVal: document.getElementById("pressure-value"),
@@ -842,9 +884,12 @@
 
         screenMenu: document.getElementById("screen-menu"),
         screenLevel2Title: document.getElementById("screen-level2-title"),
+        screenLevel3Title: document.getElementById("screen-level3-title"),
         screenPause: document.getElementById("screen-pause"),
         screenComplete: document.getElementById("screen-complete"),
         screenCompleteL2: document.getElementById("screen-complete-l2"),
+        screenCompleteL3: document.getElementById("screen-complete-l3"),
+        screenLevel4Soon: document.getElementById("screen-level4-soon"),
         screenGameover: document.getElementById("screen-gameover"),
 
         completeScore: document.getElementById("complete-score"),
@@ -854,6 +899,10 @@
         completeL2Score: document.getElementById("complete-l2-score"),
         completeL2Time: document.getElementById("complete-l2-time"),
         completeL2Energy: document.getElementById("complete-l2-energy"),
+
+        completeL3Score: document.getElementById("complete-l3-score"),
+        completeL3Time: document.getElementById("complete-l3-time"),
+        completeL3Strokes: document.getElementById("complete-l3-strokes"),
 
         gameoverEyebrow: document.getElementById("gameover-eyebrow"),
         gameoverTitle: document.getElementById("gameover-title"),
@@ -871,8 +920,11 @@
         btnHudRestart: document.getElementById("btn-hud-restart"),
         btnStartLevel1: document.getElementById("btn-start-level1"),
         btnSelectLevel2: document.getElementById("btn-select-level2"),
+        btnSelectLevel3: document.getElementById("btn-select-level3"),
         btnStartLevel2: document.getElementById("btn-start-level2"),
         btnL2TitleMenu: document.getElementById("btn-l2title-menu"),
+        btnStartLevel3: document.getElementById("btn-start-level3"),
+        btnL3TitleMenu: document.getElementById("btn-l3title-menu"),
         btnPauseResume: document.getElementById("btn-pause-resume"),
         btnPauseRestart: document.getElementById("btn-pause-restart"),
         btnPauseMenu: document.getElementById("btn-pause-menu"),
@@ -880,6 +932,11 @@
         btnCompleteMenu: document.getElementById("btn-complete-menu"),
         btnCompleteL2Restart: document.getElementById("btn-complete-l2-restart"),
         btnCompleteL2Menu: document.getElementById("btn-complete-l2-menu"),
+        btnCompleteL3Next: document.getElementById("btn-complete-l3-next"),
+        btnCompleteL3Restart: document.getElementById("btn-complete-l3-restart"),
+        btnCompleteL3Menu: document.getElementById("btn-complete-l3-menu"),
+        btnL4SoonReplay3: document.getElementById("btn-l4soon-replay3"),
+        btnL4SoonMenu: document.getElementById("btn-l4soon-menu"),
         btnGameoverRestart: document.getElementById("btn-gameover-restart"),
         btnGameoverMenu: document.getElementById("btn-gameover-menu")
       };
@@ -895,9 +952,13 @@
         this.keys.add(e.code);
 
         if (e.code === "Space" && !e.repeat && this.state === GAME_STATES.PLAYING) {
-          this.tryCompressBellows();
+          if (this.currentLevelNum === 3) {
+            this.startBellowsCompressLevel3();
+          } else {
+            this.tryCompressBellows();
+          }
         }
-        if ((e.code === "KeyP" || e.code === "Escape") && !e.repeat && this.currentLevelNum === 2) {
+        if ((e.code === "KeyP" || e.code === "Escape") && !e.repeat && (this.currentLevelNum === 2 || this.currentLevelNum === 3)) {
           if (this.state === GAME_STATES.PLAYING || this.state === GAME_STATES.PAUSED) {
             this.togglePause();
           }
@@ -906,10 +967,16 @@
 
       window.addEventListener("keyup", (e) => {
         this.keys.delete(e.code);
+        if (e.code === "Space" && this.currentLevelNum === 3 && this.state === GAME_STATES.PLAYING) {
+          this.releaseBellowsLevel3();
+        }
       });
 
       window.addEventListener("blur", () => {
         this.keys.clear();
+        if (this.l3) {
+          this.l3.isCompressing = false;
+        }
       });
 
       this.canvas.addEventListener("mousedown", (e) => {
@@ -919,19 +986,38 @@
         const scaleY = this.canvas.height / rect.height;
         const cx = (e.clientX - rect.left) * scaleX;
         const cy = (e.clientY - rect.top) * scaleY;
-        this.tryCompressBellows(cx, cy);
+        if (this.currentLevelNum === 3) {
+          this.startBellowsCompressLevel3(cx, cy);
+        } else {
+          this.tryCompressBellows(cx, cy);
+        }
+      });
+
+      window.addEventListener("mouseup", () => {
+        if (this.currentLevelNum === 3 && this.state === GAME_STATES.PLAYING && this.l3?.isCompressing) {
+          this.releaseBellowsLevel3();
+        }
       });
 
       this.dom.btnStartLevel1.addEventListener("click", () => this.startGame(1));
       this.dom.btnSelectLevel2.addEventListener("click", () => this.showLevel2Title());
+      this.dom.btnSelectLevel3.addEventListener("click", () => this.showLevel3Title());
       this.dom.btnStartLevel2.addEventListener("click", () => this.startGame(2));
+      this.dom.btnStartLevel3.addEventListener("click", () => this.startGame(3));
 
       const restartCurrent = () => this.startGame(this.currentLevelNum);
       this.dom.btnHudRestart.addEventListener("click", restartCurrent);
       this.dom.btnPauseRestart.addEventListener("click", restartCurrent);
       this.dom.btnCompleteRestart.addEventListener("click", () => this.startGame(1));
       this.dom.btnCompleteL2Restart.addEventListener("click", () => this.startGame(2));
+      this.dom.btnCompleteL3Restart.addEventListener("click", () => this.startGame(3));
+      this.dom.btnL4SoonReplay3.addEventListener("click", () => this.startGame(3));
       this.dom.btnGameoverRestart.addEventListener("click", restartCurrent);
+
+      this.dom.btnCompleteL3Next.addEventListener("click", () => {
+        this.state = GAME_STATES.LEVEL4_SOON;
+        this.showOverlay("level4-soon");
+      });
 
       const togglePause = () => this.togglePause();
       this.dom.btnPause.addEventListener("click", togglePause);
@@ -941,9 +1027,12 @@
       const toMenu = () => this.showMainMenu();
       this.dom.btnHudMenu.addEventListener("click", toMenu);
       this.dom.btnL2TitleMenu.addEventListener("click", toMenu);
+      this.dom.btnL3TitleMenu.addEventListener("click", toMenu);
       this.dom.btnPauseMenu.addEventListener("click", toMenu);
       this.dom.btnCompleteMenu.addEventListener("click", toMenu);
       this.dom.btnCompleteL2Menu.addEventListener("click", toMenu);
+      this.dom.btnCompleteL3Menu.addEventListener("click", toMenu);
+      this.dom.btnL4SoonMenu.addEventListener("click", toMenu);
       this.dom.btnGameoverMenu.addEventListener("click", toMenu);
 
       this.dom.btnMute.addEventListener("click", () => {
@@ -963,6 +1052,7 @@
       if (this.dom.gameShell) {
         this.dom.gameShell.classList.toggle("mode-level1", levelNum === 1);
         this.dom.gameShell.classList.toggle("mode-level2", levelNum === 2);
+        this.dom.gameShell.classList.toggle("mode-level3", levelNum === 3);
       }
 
       this.geysers = (cfg.geysers || []).map((g) => new GeothermalGeyser(g));
@@ -975,6 +1065,7 @@
         this.valves = [];
         this.iceObstacles = [];
         this.energyCells = [];
+        this.l3 = null;
         this.dom.holdLabelName.textContent = "STABILITY HOLD";
       } else if (levelNum === 2) {
         this.hearths = [];
@@ -988,6 +1079,7 @@
           y: pt.y,
           bobOffset: idx * 1.4
         }));
+        this.l3 = null;
         this.health = cfg.initialHealth;
         this.energyCollected = 0;
         this.timeRemaining = cfg.timeLimit;
@@ -996,6 +1088,34 @@
         this.playerInvuln = 0;
         this.portableBellowsAnim = 0;
         this.dom.holdLabelName.textContent = "OPTIMAL STABILIZE";
+      } else if (levelNum === 3) {
+        this.hearths = [];
+        this.batteries = [];
+        this.chambers = [];
+        this.valves = [];
+        this.iceObstacles = [];
+        this.energyCells = [];
+        this.playerInvuln = 0;
+        this.l3 = {
+          bellowsCompression: 0,
+          isCompressing: false,
+          strokeCharge: 0,
+          pipePulse: 0,
+          geyserCharge: 0, // 0..100%
+          shutterClock: 0,
+          shutterOpen: true,
+          reliefCooldown: 0,
+          crystalsCollected: 0,
+          crystalRespawnTimer: 0,
+          obstacles: cfg.obstacles.map((o) => new IceObstacle(o)),
+          crystals: cfg.crystalSpawnPoints.slice(0, 2).map((pt, idx) => ({
+            id: `cry-${idx}`,
+            x: pt.x,
+            y: pt.y,
+            bobOffset: idx * 1.5
+          }))
+        };
+        this.dom.holdLabelName.textContent = "GEYSER ACTIVATION";
       }
 
       this.airPressure = cfg.initialPressure;
@@ -1015,9 +1135,12 @@
     showOverlay(name) {
       this.dom.screenMenu.classList.toggle("active", name === "menu");
       this.dom.screenLevel2Title.classList.toggle("active", name === "level2-title");
+      this.dom.screenLevel3Title.classList.toggle("active", name === "level3-title");
       this.dom.screenPause.classList.toggle("active", name === "pause");
       this.dom.screenComplete.classList.toggle("active", name === "complete");
       this.dom.screenCompleteL2.classList.toggle("active", name === "complete-l2");
+      this.dom.screenCompleteL3.classList.toggle("active", name === "complete-l3");
+      this.dom.screenLevel4Soon.classList.toggle("active", name === "level4-soon");
       this.dom.screenGameover.classList.toggle("active", name === "gameover");
     }
 
@@ -1035,6 +1158,14 @@
       this.loadLevel(2);
       this.updateHUD();
       this.showOverlay("level2-title");
+    }
+
+    showLevel3Title() {
+      this.state = GAME_STATES.LEVEL3_TITLE;
+      this.keys.clear();
+      this.loadLevel(3);
+      this.updateHUD();
+      this.showOverlay("level3-title");
     }
 
     startGame(levelNum = 1) {
@@ -1276,6 +1407,92 @@
       return true;
     }
 
+    startBellowsCompressLevel3(clickX = null, clickY = null) {
+      if (!this.l3) return false;
+      const b = this.levelCfg.bellowsPos;
+      const pDist = Math.hypot(this.player.x - b.x, this.player.y - b.y);
+      if (pDist > 185) {
+        this.particles.spawnFloatingText(this.player.x, this.player.y - 42, "Move near Bellows!", "#ffd180");
+        return false;
+      }
+      this.l3.isCompressing = true;
+      this.player.facing = b.x >= this.player.x ? 1 : -1;
+      this.audio.playChime(190, 290, 0.1);
+      return true;
+    }
+
+    releaseBellowsLevel3() {
+      if (!this.l3 || !this.l3.isCompressing) return false;
+      this.l3.isCompressing = false;
+
+      const cfg = this.levelCfg;
+      const b = cfg.bellowsPos;
+      const g = cfg.geyserPos;
+      const stroke = Math.max(0.32, this.l3.strokeCharge);
+      this.l3.strokeCharge = 0;
+      this.l3.bellowsCompression = 0;
+      this.pumpCount += 1;
+      this.player.pumpAnim = 1;
+
+      if (this.l3.shutterOpen) {
+        const pressureAdd = 9 + stroke * 15;
+        this.airPressure = Math.min(cfg.maxPressure, this.airPressure + pressureAdd);
+        this.l3.pipePulse = 1;
+
+        const inTarget =
+          this.airPressure >= cfg.targetMinPressure && this.airPressure <= cfg.targetMaxPressure;
+        const pts = inTarget ? 95 : 55;
+        this.score += pts;
+        this.l3.geyserCharge = Math.min(100, this.l3.geyserCharge + (inTarget ? 9 : 4));
+
+        for (let i = 0; i < 10; i++) {
+          this.particles.spawn({
+            type: "air",
+            x: b.x + 25,
+            y: b.y - 18 + (Math.random() - 0.5) * 10,
+            vx: 290 + Math.random() * 90,
+            vy: (g.y - b.y) * 0.4 + (Math.random() - 0.5) * 25,
+            radius: 4,
+            grow: -1,
+            maxLife: 0.45,
+            color: "#7effcc"
+          });
+        }
+
+        this.particles.spawnFloatingText(
+          b.x,
+          b.y - 54,
+          `RELEASE! +${Math.round(pressureAdd)} PSI  +${pts}pts`,
+          inTarget ? "#7effcc" : "#ffd98e"
+        );
+        this.audio.playBellowsWhoosh(0.85 + stroke * 0.4);
+      } else {
+        // Timing obstacle: pipe shutter is closed!
+        this.airPressure = Math.max(0, this.airPressure - 6);
+        this.score = Math.max(0, this.score - 25);
+        this.audio.playIceHit();
+        this.particles.spawnFloatingText(
+          cfg.shutter.x,
+          cfg.shutter.y - 44,
+          "BLOCKED BY SHUTTER! -6 PSI",
+          "#ff758f"
+        );
+        for (let i = 0; i < 8; i++) {
+          this.particles.spawn({
+            type: "steam",
+            x: cfg.shutter.x - 12,
+            y: cfg.shutter.y - 10,
+            vx: -70 - Math.random() * 60,
+            vy: -40 - Math.random() * 40,
+            radius: 8,
+            grow: 12,
+            maxLife: 0.55
+          });
+        }
+      }
+      return true;
+    }
+
     update(dt) {
       this.bgTime += dt;
       this.pumpCooldown = Math.max(0, this.pumpCooldown - dt);
@@ -1301,6 +1518,10 @@
 
       if (this.currentLevelNum === 2) {
         this.updateLevel2(dt);
+        return;
+      }
+      if (this.currentLevelNum === 3) {
+        this.updateLevel3(dt);
         return;
       }
 
@@ -1556,11 +1777,164 @@
       this.updateHUD();
     }
 
+    updateLevel3(dt) {
+      const cfg = this.levelCfg;
+      const l3 = this.l3;
+      this.elapsedTime += dt;
+      this.playerInvuln = Math.max(0, this.playerInvuln - dt);
+      l3.reliefCooldown = Math.max(0, l3.reliefCooldown - dt);
+      l3.pipePulse = Math.max(0, l3.pipePulse - dt * 2.1);
+
+      this.player.update(dt, this.keys, cfg.walkBounds);
+
+      // Smooth bellows compress & release charging
+      const b = cfg.bellowsPos;
+      const nearBellows = Math.hypot(this.player.x - b.x, this.player.y - b.y) <= 185;
+      if (l3.isCompressing && nearBellows) {
+        l3.strokeCharge = Math.min(1, l3.strokeCharge + dt * 1.45);
+        l3.bellowsCompression = l3.strokeCharge;
+      } else if (!l3.isCompressing) {
+        l3.bellowsCompression = Math.max(0, l3.bellowsCompression - dt * 5.0);
+      }
+
+      // Conduit shutter timing cycle
+      const period = cfg.shutter.openDuration + cfg.shutter.closedDuration;
+      l3.shutterClock = (l3.shutterClock + dt) % period;
+      l3.shutterOpen = l3.shutterClock < cfg.shutter.openDuration;
+
+      // Moving mineral crust obstacles
+      for (const obs of l3.obstacles) {
+        obs.update(dt, 1);
+        const dist = Math.hypot(this.player.x - obs.x, this.player.y - obs.y);
+        if (dist <= obs.radius + 15 && this.playerInvuln <= 0) {
+          this.playerInvuln = 1.05;
+          this.score = Math.max(0, this.score - 60);
+          this.airPressure = Math.max(0, this.airPressure - 7);
+          this.audio.playIceHit();
+          this.particles.spawnFloatingText(this.player.x, this.player.y - 42, "OBSTACLE HIT! -7 PSI", "#ff758f");
+        }
+      }
+
+      // Steam crystals (collectibles for score & pressure balancing)
+      for (let i = l3.crystals.length - 1; i >= 0; i--) {
+        const c = l3.crystals[i];
+        if (Math.hypot(this.player.x - c.x, this.player.y - c.y) <= 38) {
+          l3.crystals.splice(i, 1);
+          l3.crystalsCollected += 1;
+          this.score += 100;
+          // Nudge pressure gently toward the center of the 50–78 PSI band
+          if (this.airPressure > cfg.targetMaxPressure) {
+            this.airPressure = Math.max(cfg.targetMinPressure, this.airPressure - 10);
+          } else if (this.airPressure < cfg.targetMinPressure) {
+            this.airPressure = Math.min(cfg.targetMaxPressure, this.airPressure + 8);
+          }
+          this.audio.playChime(620, 980, 0.15);
+          this.particles.spawnFloatingText(c.x, c.y - 26, "+1 CRYSTAL  +100pts", "#7effcc");
+        }
+      }
+
+      if (l3.crystals.length < 2) {
+        l3.crystalRespawnTimer += dt;
+        if (l3.crystalRespawnTimer >= 4.2) {
+          l3.crystalRespawnTimer = 0;
+          const freePts = cfg.crystalSpawnPoints.filter(
+            (pt) => !l3.crystals.some((c) => Math.hypot(c.x - pt.x, c.y - pt.y) < 30)
+          );
+          if (freePts.length > 0) {
+            const pick = freePts[Math.floor(Math.random() * freePts.length)];
+            l3.crystals.push({
+              id: `cry-${Date.now()}-${Math.random()}`,
+              x: pick.x,
+              y: pick.y,
+              bobOffset: Math.random() * 3
+            });
+          }
+        }
+      }
+
+      // Relief Valve interaction (bleeds excess pressure safely)
+      const rv = cfg.reliefValvePos;
+      if (Math.hypot(this.player.x - rv.x, this.player.y - rv.y) <= 44 && l3.reliefCooldown <= 0 && this.airPressure > 65) {
+        l3.reliefCooldown = 0.75;
+        this.airPressure = Math.max(40, this.airPressure - 14);
+        this.score += 40;
+        this.audio.playBellowsWhoosh(1.25);
+        this.particles.spawnFloatingText(rv.x, rv.y - 34, "RELIEF VENT! -14 PSI", "#9ef8ff");
+        for (let i = 0; i < 8; i++) {
+          this.particles.spawn({
+            type: "steam",
+            x: rv.x + (Math.random() - 0.5) * 14,
+            y: rv.y - 10,
+            vx: (Math.random() - 0.5) * 50,
+            vy: -75 - Math.random() * 40,
+            radius: 8,
+            grow: 12,
+            maxLife: 0.65
+          });
+        }
+      }
+
+      // Natural pressure decay
+      this.airPressure = Math.max(0, this.airPressure - cfg.pressureDecayRate * dt);
+
+      // Geyser activation & steam particles
+      const inTarget =
+        this.airPressure >= cfg.targetMinPressure && this.airPressure <= cfg.targetMaxPressure;
+
+      if (inTarget) {
+        l3.geyserCharge = Math.min(100, l3.geyserCharge + cfg.geyserChargeRate * dt);
+        this.score += 20 * dt;
+        if (Math.random() < 0.45) {
+          this.particles.spawn({
+            type: "steam",
+            x: cfg.geyserPos.x + (Math.random() - 0.5) * 28,
+            y: cfg.geyserPos.y - 20,
+            vx: (Math.random() - 0.5) * 28,
+            vy: -75 - (l3.geyserCharge / 100) * 85,
+            radius: 10 + Math.random() * 8,
+            grow: 18,
+            maxLife: 1.0
+          });
+        }
+      } else {
+        // Gentle settle if out of target band
+        l3.geyserCharge = Math.max(0, l3.geyserCharge - 1.6 * dt);
+        if (this.airPressure > cfg.targetMaxPressure && Math.random() < 0.35) {
+          this.particles.spawn({
+            type: "steam",
+            x: cfg.geyserPos.x + (Math.random() - 0.5) * 24,
+            y: cfg.geyserPos.y - 18,
+            vx: (Math.random() - 0.5) * 60,
+            vy: -115,
+            radius: 11,
+            grow: 18,
+            maxLife: 0.75
+          });
+        }
+      }
+
+      if (l3.geyserCharge >= 100) {
+        l3.geyserCharge = 100;
+        this.triggerLevelComplete();
+        return;
+      }
+
+      this.updateHUD();
+    }
+
     triggerLevelComplete() {
       this.state = GAME_STATES.LEVEL_COMPLETE;
       this.score += 500;
       this.updateHUD();
       this.audio.playVictory();
+
+      if (this.currentLevelNum === 3) {
+        this.dom.completeL3Score.textContent = Math.round(this.score).toLocaleString();
+        this.dom.completeL3Time.textContent = this.formatTime(this.elapsedTime);
+        this.dom.completeL3Strokes.textContent = String(this.pumpCount);
+        this.showOverlay("complete-l3");
+        return;
+      }
 
       if (this.currentLevelNum === 2) {
         this.dom.completeL2Score.textContent = Math.round(this.score).toLocaleString();
@@ -1619,13 +1993,57 @@
       const pRatio = Math.max(0, Math.min(1, this.airPressure / this.levelCfg.maxPressure));
       const dashOffset = 170 - pRatio * 170;
       this.dom.pressureArc.style.strokeDashoffset = dashOffset.toFixed(1);
-      const optMin = this.currentLevelNum === 2 ? this.levelCfg.optimalMinPressure / 100 : 0.35;
-      const optMax = this.currentLevelNum === 2 ? this.levelCfg.optimalMaxPressure / 100 : 0.88;
+      const optMin =
+        this.currentLevelNum === 3
+          ? this.levelCfg.targetMinPressure / 100
+          : this.currentLevelNum === 2
+          ? this.levelCfg.optimalMinPressure / 100
+          : 0.35;
+      const optMax =
+        this.currentLevelNum === 3
+          ? this.levelCfg.targetMaxPressure / 100
+          : this.currentLevelNum === 2
+          ? this.levelCfg.optimalMaxPressure / 100
+          : 0.88;
       this.dom.pressureArc.style.stroke =
         pRatio >= optMin && pRatio <= optMax ? "#44e37c" : pRatio > optMax ? "#ff6b6b" : "#ff9d2e";
       const needleDeg = -90 + pRatio * 180;
       this.dom.pressureNeedle.setAttribute("transform", `rotate(${needleDeg.toFixed(1)} 70 72)`);
       this.dom.pressureVal.textContent = `${Math.round(this.airPressure)} PSI`;
+
+      if (this.currentLevelNum === 3 && this.l3) {
+        const gPct = Math.round(this.l3.geyserCharge);
+        this.dom.l3GeyserVal.textContent = `${gPct}%`;
+        this.dom.l3GeyserFill.style.width = `${gPct}%`;
+        this.dom.l3GeyserTrack.setAttribute("aria-valuenow", String(gPct));
+
+        const strokePct = Math.round(this.l3.strokeCharge * 100);
+        this.dom.l3StrokePct.textContent = `${strokePct}%`;
+        this.dom.l3StrokeStatus.classList.toggle("compressing", this.l3.isCompressing);
+        this.dom.l3StrokeStatus.textContent = this.l3.isCompressing ? "COMPRESSING" : "READY";
+
+        this.dom.l3ShutterStatus.textContent = this.l3.shutterOpen ? "OPEN" : "CLOSED";
+        this.dom.l3ShutterStatus.style.color = this.l3.shutterOpen ? "#8cffb3" : "#ff8892";
+        this.dom.l3StrokesVal.textContent = String(this.pumpCount);
+        this.dom.l3CrystalsStatus.textContent = `Crystals: ${this.l3.crystalsCollected}`;
+
+        this.dom.l3PressureStatus.classList.remove("low", "critical");
+        if (this.airPressure < this.levelCfg.targetMinPressure) {
+          this.dom.l3PressureStatus.classList.add("low");
+          this.dom.l3PressureStatus.textContent = "LOW PSI";
+        } else if (this.airPressure > this.levelCfg.targetMaxPressure) {
+          this.dom.l3PressureStatus.classList.add("critical");
+          this.dom.l3PressureStatus.textContent = "TOO HIGH";
+        } else {
+          this.dom.l3PressureStatus.textContent = "BALANCED";
+        }
+
+        this.dom.hudTimer.textContent = this.formatTime(this.elapsedTime);
+        this.dom.hudScore.textContent = Math.round(this.score).toLocaleString();
+        this.dom.holdText.textContent = `${gPct}% / 100%`;
+        this.dom.holdFill.style.width = `${gPct}%`;
+        return;
+      }
 
       if (this.currentLevelNum === 2) {
         const hp = Math.round(this.health);
@@ -1777,6 +2195,10 @@
         this.renderLevel2(ctx, W, H);
         return;
       }
+      if (this.currentLevelNum === 3) {
+        this.renderLevel3(ctx, W, H);
+        return;
+      }
 
       this.drawGeothermalEnvironment(ctx, W, H);
       this.drawCopperManifold(ctx, W);
@@ -1823,6 +2245,329 @@
       }
       this.particles.draw(ctx);
       this.drawLevel2Hints(ctx, W);
+    }
+
+    renderLevel3(ctx, W, H) {
+      this.drawLevel3Basin(ctx, W, H);
+      this.drawLevel3ConduitAndShutter(ctx);
+      this.drawLevel3ReliefValve(ctx);
+      this.drawLevel3GrandGeyser(ctx);
+      this.drawLevel3Bellows(ctx);
+      this.drawLevel3ObstaclesAndCrystals(ctx);
+
+      if (this.playerInvuln <= 0 || Math.floor(this.playerInvuln * 14) % 2 === 0) {
+        this.drawPlayer(ctx);
+      }
+      this.particles.draw(ctx);
+      this.drawLevel3Hints(ctx, W);
+    }
+
+    drawLevel3Basin(ctx, W, H) {
+      // Sunset geothermal canyon sky
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, 260);
+      skyGrad.addColorStop(0, "#0b1a29");
+      skyGrad.addColorStop(0.55, "#173445");
+      skyGrad.addColorStop(1, "#2a3e48");
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, W, 260);
+
+      // Warm geothermal mist glow
+      const mist = ctx.createRadialGradient(W * 0.72, 210, 30, W * 0.72, 220, 420);
+      mist.addColorStop(0, "rgba(80, 240, 195, 0.22)");
+      mist.addColorStop(1, "rgba(30, 120, 110, 0)");
+      ctx.fillStyle = mist;
+      ctx.fillRect(0, 0, W, 260);
+
+      // Canyon silhouettes
+      ctx.fillStyle = "#102130";
+      ctx.beginPath();
+      ctx.moveTo(0, 235);
+      ctx.lineTo(120, 125);
+      ctx.lineTo(255, 185);
+      ctx.lineTo(410, 108);
+      ctx.lineTo(560, 175);
+      ctx.lineTo(745, 95);
+      ctx.lineTo(920, 172);
+      ctx.lineTo(1045, 112);
+      ctx.lineTo(W, 190);
+      ctx.lineTo(W, 240);
+      ctx.closePath();
+      ctx.fill();
+
+      // Silica mineral terrace floor
+      const floorGrad = ctx.createLinearGradient(0, 220, 0, H);
+      floorGrad.addColorStop(0, "#1c333f");
+      floorGrad.addColorStop(0.45, "#152632");
+      floorGrad.addColorStop(1, "#0e1923");
+      ctx.fillStyle = floorGrad;
+      ctx.fillRect(0, 220, W, H - 220);
+
+      // Terraced mineral rings
+      ctx.strokeStyle = "rgba(110, 245, 200, 0.08)";
+      ctx.lineWidth = 2;
+      for (let i = 0; i < 4; i++) {
+        ctx.beginPath();
+        ctx.ellipse(855, 395, 145 + i * 55, 75 + i * 28, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+    }
+
+    drawLevel3ConduitAndShutter(ctx) {
+      const cfg = this.levelCfg;
+      const b = cfg.bellowsPos;
+      const g = cfg.geyserPos;
+      const sh = cfg.shutter;
+      const open = this.l3.shutterOpen;
+
+      ctx.save();
+      ctx.lineCap = "round";
+      // Main copper pipe from Bellows -> Grand Geyser
+      ctx.strokeStyle = "#6c421e";
+      ctx.lineWidth = 18;
+      ctx.beginPath();
+      ctx.moveTo(b.x + 22, b.y - 14);
+      ctx.lineTo(g.x - 36, g.y + 8);
+      ctx.stroke();
+
+      ctx.strokeStyle = "#d99248";
+      ctx.lineWidth = 9;
+      ctx.stroke();
+
+      // Relief branch pipe
+      const rv = cfg.reliefValvePos;
+      ctx.strokeStyle = "#56371e";
+      ctx.lineWidth = 10;
+      ctx.beginPath();
+      ctx.moveTo(sh.x, sh.y + 4);
+      ctx.lineTo(rv.x, rv.y);
+      ctx.stroke();
+
+      // Animated steam wave pulse when bellows released
+      if (this.l3.pipePulse > 0.05) {
+        ctx.strokeStyle = `rgba(110, 255, 210, ${this.l3.pipePulse})`;
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.moveTo(b.x + 22, b.y - 14);
+        ctx.lineTo(g.x - 36, g.y + 8);
+        ctx.stroke();
+      }
+
+      // Conduit Timing Shutter Gate
+      ctx.fillStyle = "#1c2636";
+      ctx.strokeStyle = open ? "#4df5b5" : "#ff5c70";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.roundRect(sh.x - 24, sh.y - 44, 48, 86, 10);
+      ctx.fill();
+      ctx.stroke();
+
+      // Sliding brass shutter blade
+      const bladeY = open ? sh.y - 36 : sh.y - 10;
+      ctx.fillStyle = open ? "rgba(77, 245, 181, 0.25)" : "#d64556";
+      ctx.fillRect(sh.x - 16, bladeY, 32, 24);
+
+      ctx.fillStyle = open ? "#8cffd2" : "#ff9aa6";
+      ctx.font = "bold 11px 'Trebuchet MS', sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(open ? "SHUTTER OPEN" : "SHUTTER CLOSED!", sh.x, sh.y - 54);
+      ctx.restore();
+    }
+
+    drawLevel3Bellows(ctx) {
+      const b = this.levelCfg.bellowsPos;
+      const comp = this.l3.bellowsCompression;
+      const inRange = Math.hypot(this.player.x - b.x, this.player.y - b.y) <= 185;
+
+      ctx.save();
+      ctx.fillStyle = inRange ? "rgba(77, 245, 181, 0.16)" : "rgba(255, 255, 255, 0.04)";
+      ctx.strokeStyle = inRange ? "#5ef7be" : "rgba(194, 139, 66, 0.35)";
+      ctx.lineWidth = inRange ? 2.5 : 1.5;
+      ctx.beginPath();
+      ctx.ellipse(b.x, b.y + 18, 62, 24, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Wooden base
+      ctx.fillStyle = "#5c391e";
+      ctx.fillRect(b.x - 38, b.y + 8, 76, 12);
+
+      // Accordion leather folds
+      const topOffset = 44 - comp * 26;
+      ctx.fillStyle = "#944e27";
+      ctx.strokeStyle = "#3c1f0e";
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(b.x - 32, b.y + 8);
+      ctx.lineTo(b.x - 22, b.y + 8 - topOffset * 0.33);
+      ctx.lineTo(b.x - 28, b.y + 8 - topOffset * 0.66);
+      ctx.lineTo(b.x - 24, b.y + 8 - topOffset);
+      ctx.lineTo(b.x + 24, b.y + 8 - topOffset);
+      ctx.lineTo(b.x + 28, b.y + 8 - topOffset * 0.66);
+      ctx.lineTo(b.x + 22, b.y + 8 - topOffset * 0.33);
+      ctx.lineTo(b.x + 32, b.y + 8);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Top paddle & handle
+      ctx.fillStyle = "#85522b";
+      ctx.beginPath();
+      ctx.roundRect(b.x - 36, b.y - topOffset - 2, 72, 10, 4);
+      ctx.fill();
+      ctx.fillStyle = "#e6b25c";
+      ctx.fillRect(b.x - 14, b.y - topOffset - 9, 28, 7);
+
+      // Stroke charge arc above bellows while compressing
+      if (this.l3.isCompressing) {
+        ctx.fillStyle = "#0b1724";
+        ctx.fillRect(b.x - 34, b.y - topOffset - 24, 68, 9);
+        ctx.fillStyle = "#ffbe55";
+        ctx.fillRect(b.x - 33, b.y - topOffset - 23, 66 * this.l3.strokeCharge, 7);
+      }
+
+      ctx.fillStyle = inRange ? "#9cffdb" : "#9aa7bd";
+      ctx.font = "bold 11px 'Trebuchet MS', sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(
+        this.l3.isCompressing ? "RELEASE TO PULSE!" : inRange ? "HOLD SPACE / MOUSE" : "BELLOWS",
+        b.x,
+        b.y + 52
+      );
+      ctx.restore();
+    }
+
+    drawLevel3GrandGeyser(ctx) {
+      const { x, y } = this.levelCfg.geyserPos;
+      const charge = this.l3.geyserCharge;
+      const ratio = charge / 100;
+      const pulse = Math.sin(this.bgTime * 7) * 3;
+
+      ctx.save();
+      // Large silica geyser pool
+      ctx.fillStyle = "#2b4252";
+      ctx.beginPath();
+      ctx.ellipse(x, y + 12, 86, 32, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      const poolGrad = ctx.createRadialGradient(x, y + 10, 6, x, y + 10, 72);
+      poolGrad.addColorStop(0, ratio > 0.6 ? "#aaffeb" : "#3fd9c9");
+      poolGrad.addColorStop(1, "#114d5c");
+      ctx.fillStyle = poolGrad;
+      ctx.beginPath();
+      ctx.ellipse(x, y + 11, 70, 23, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Basalt geyser mound
+      ctx.fillStyle = "#33414f";
+      ctx.beginPath();
+      ctx.moveTo(x - 42, y + 8);
+      ctx.lineTo(x - 18, y - 26);
+      ctx.lineTo(x + 18, y - 26);
+      ctx.lineTo(x + 42, y + 8);
+      ctx.closePath();
+      ctx.fill();
+
+      // Dynamic rising steam/water plume proportional to activation charge
+      if (ratio > 0.08) {
+        const plumeH = 35 + ratio * 150 + pulse;
+        const jetGrad = ctx.createLinearGradient(x, y - 22, x, y - 22 - plumeH);
+        jetGrad.addColorStop(0, "rgba(120, 255, 225, 0.88)");
+        jetGrad.addColorStop(1, "rgba(220, 255, 250, 0)");
+        ctx.fillStyle = jetGrad;
+        ctx.beginPath();
+        ctx.moveTo(x - 14, y - 24);
+        ctx.lineTo(x - 24 - ratio * 18, y - 24 - plumeH);
+        ctx.lineTo(x + 24 + ratio * 18, y - 24 - plumeH);
+        ctx.lineTo(x + 14, y - 24);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      // Geyser progress badge
+      ctx.fillStyle = "rgba(10, 18, 28, 0.86)";
+      ctx.strokeStyle = ratio >= 0.99 ? "#44e37c" : "#5ef7be";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(x - 52, y + 50, 104, 24, 8);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#9cffdb";
+      ctx.font = "bold 11px 'Consolas', monospace";
+      ctx.textAlign = "center";
+      ctx.fillText(`GEYSER: ${Math.round(charge)}%`, x, y + 66);
+      ctx.restore();
+    }
+
+    drawLevel3ReliefValve(ctx) {
+      const rv = this.levelCfg.reliefValvePos;
+      const high = this.airPressure > this.levelCfg.targetMaxPressure;
+
+      ctx.save();
+      ctx.fillStyle = high ? "rgba(255, 110, 80, 0.24)" : "rgba(100, 220, 255, 0.14)";
+      ctx.strokeStyle = high ? "#ff7b5c" : "#68d8ff";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(rv.x, rv.y, 24, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.strokeStyle = high ? "#ffb199" : "#d9a24b";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(rv.x, rv.y, 12, 0, Math.PI * 2);
+      ctx.moveTo(rv.x - 12, rv.y);
+      ctx.lineTo(rv.x + 12, rv.y);
+      ctx.stroke();
+
+      ctx.fillStyle = high ? "#ffb09b" : "#a8e6ff";
+      ctx.font = "bold 10px 'Trebuchet MS', sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("RELIEF VALVE", rv.x, rv.y + 38);
+      ctx.restore();
+    }
+
+    drawLevel3ObstaclesAndCrystals(ctx) {
+      for (const obs of this.l3.obstacles) {
+        this.drawIceObstacle(ctx, obs);
+      }
+      for (const c of this.l3.crystals) {
+        this.drawEnergyCell(ctx, c);
+      }
+    }
+
+    drawLevel3Hints(ctx, W) {
+      if (this.state !== GAME_STATES.PLAYING) return;
+      const cfg = this.levelCfg;
+      const inTarget =
+        this.airPressure >= cfg.targetMinPressure && this.airPressure <= cfg.targetMaxPressure;
+
+      ctx.save();
+      ctx.textAlign = "center";
+      ctx.font = "bold 13px 'Trebuchet MS', sans-serif";
+      if (inTarget) {
+        ctx.fillStyle = "#88ffb3";
+        ctx.fillText(
+          `OPTIMAL PRESSURE (${Math.round(this.airPressure)} PSI) — GEYSER CHARGING (${Math.round(this.l3.geyserCharge)}%)`,
+          W / 2,
+          26
+        );
+      } else if (this.airPressure > cfg.targetMaxPressure) {
+        ctx.fillStyle = "#ff9178";
+        ctx.fillText(
+          "PRESSURE TOO HIGH! STEP ON RELIEF VALVE OR WAIT TO REACH 50–78 PSI",
+          W / 2,
+          26
+        );
+      } else {
+        ctx.fillStyle = "#ffd180";
+        ctx.fillText(
+          "HOLD & RELEASE SPACE NEAR BELLOWS WHEN SHUTTER IS OPEN (TARGET: 50–78 PSI)",
+          W / 2,
+          26
+        );
+      }
+      ctx.restore();
     }
 
     drawGeothermalEnvironment(ctx, W, H) {

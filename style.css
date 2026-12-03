@@ -53,22 +53,34 @@ body {
   align-items: stretch;
 }
 
-/* Mode-based HUD & Ribbon Visibility (keeps Level 1 layout 100% intact) */
+/* Mode-based HUD & Ribbon Visibility (keeps Level 1 & Level 2 layouts 100% intact) */
 .game-shell.mode-level1 [data-mode="level2"],
+.game-shell.mode-level1 [data-mode="level3"],
 .game-shell.mode-level1 .l2-only-btn {
   display: none !important;
 }
 
-.game-shell.mode-level2 [data-mode="level1"] {
+.game-shell.mode-level2 [data-mode="level1"],
+.game-shell.mode-level2 [data-mode="level3"] {
   display: none !important;
 }
 
-.game-shell.mode-level2 .hud-bar {
+.game-shell.mode-level3 [data-mode="level1"],
+.game-shell.mode-level3 [data-mode="level2"] {
+  display: none !important;
+}
+
+.game-shell.mode-level2 .hud-bar,
+.game-shell.mode-level3 .hud-bar {
   grid-template-columns: 1.35fr 1.65fr 1.35fr;
 }
 
 .game-shell.mode-level2 .hud-card {
   border-color: rgba(102, 224, 255, 0.35);
+}
+
+.game-shell.mode-level3 .hud-card {
+  border-color: rgba(68, 227, 175, 0.4);
 }
 
 .hud-card {
@@ -716,6 +728,53 @@ body {
   color: #9bf6ff;
 }
 
+.btn-geyser {
+  background: linear-gradient(180deg, #4df5b5 0%, #149e6b 100%);
+  color: #042116;
+  box-shadow: 0 6px 20px rgba(46, 228, 158, 0.38);
+}
+
+.geyser-text {
+  color: #5ef7be;
+}
+
+.level-chip.geyser {
+  background: rgba(68, 227, 155, 0.16);
+  border-color: #4df5b5;
+  color: #a8ffe0;
+}
+
+/* Level 3 HUD Cards */
+.l3-geyser-num,
+.l3-target-num {
+  color: #7effcc;
+}
+
+.l3-geyser-track {
+  height: 16px;
+}
+
+.l3-geyser-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #1db9c3 0%, #4df5b5 60%, #aaffdf 100%);
+  box-shadow: 0 0 12px rgba(77, 245, 181, 0.55);
+  transition: width 0.08s linear;
+}
+
+.l3-stroke-pill {
+  background: rgba(77, 245, 181, 0.16);
+  border-color: rgba(77, 245, 181, 0.4);
+  color: #9cffdb;
+}
+
+.l3-stroke-pill.compressing {
+  background: rgba(255, 184, 77, 0.22);
+  border-color: rgba(255, 184, 77, 0.55);
+  color: #ffd996;
+}
+
 /* Level 2 HUD Cards */
 .health-track {
   height: 16px;
@@ -791,6 +850,10 @@ body {
   gap: 2px;
 }
 
+.l3-mini-box {
+  border-color: rgba(77, 245, 181, 0.22);
+}
+
 .mini-label {
   font-size: 0.6rem;
   color: var(--text-muted);
@@ -813,7 +876,8 @@ body {
 
 @media (max-width: 960px) {
   .hud-bar,
-  .game-shell.mode-level2 .hud-bar {
+  .game-shell.mode-level2 .hud-bar,
+  .game-shell.mode-level3 .hud-bar {
     grid-template-columns: 1fr 1fr;
   }
   .center-cluster {
