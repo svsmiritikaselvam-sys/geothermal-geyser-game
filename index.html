@@ -82,6 +82,34 @@
         </div>
       </section>
 
+      <!-- LEVELS 4-10: Targets & Suit Integrity Card -->
+      <section class="hud-card adv-left-card" data-mode="advanced" aria-label="Targets and Suit Health">
+        <div class="hud-card-header">
+          <span class="hud-label" id="adv-health-label">SUIT INTEGRITY</span>
+          <span class="hud-value" id="adv-health-value">100%</span>
+        </div>
+        <div class="temp-track health-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" id="adv-health-track">
+          <div class="health-fill" id="adv-health-fill"></div>
+        </div>
+        <div class="adv-targets-list" id="adv-targets-list">
+          <div class="adv-target-row" id="adv-target-row-0">
+            <span class="adv-t-label" id="adv-t-label-0">TARGET 1</span>
+            <div class="adv-t-bar"><div class="adv-t-fill" id="adv-t-fill-0"></div></div>
+            <span class="adv-t-val" id="adv-t-val-0">0%</span>
+          </div>
+          <div class="adv-target-row" id="adv-target-row-1">
+            <span class="adv-t-label" id="adv-t-label-1">TARGET 2</span>
+            <div class="adv-t-bar"><div class="adv-t-fill" id="adv-t-fill-1"></div></div>
+            <span class="adv-t-val" id="adv-t-val-1">0%</span>
+          </div>
+          <div class="adv-target-row" id="adv-target-row-2">
+            <span class="adv-t-label" id="adv-t-label-2">TARGET 3</span>
+            <div class="adv-t-bar"><div class="adv-t-fill" id="adv-t-fill-2"></div></div>
+            <span class="adv-t-val" id="adv-t-val-2">0%</span>
+          </div>
+        </div>
+      </section>
+
       <!-- Center: Air Pressure Gauge + Timer + Score -->
       <section class="hud-card center-cluster" aria-label="Pressure Gauge, Timer, and Score">
         <div class="pressure-widget">
@@ -171,6 +199,40 @@
         </div>
       </section>
 
+      <!-- LEVELS 4-10: Dual Battery & System Status Card -->
+      <section class="hud-card adv-right-card" data-mode="advanced" aria-label="Dual Batteries and System Telemetry">
+        <div class="adv-bat-row">
+          <div class="adv-bat-item">
+            <div class="adv-bat-top">
+              <span class="hud-label">CELL A</span>
+              <span class="adv-bat-pct" id="adv-bat1-val">100%</span>
+            </div>
+            <div class="adv-bat-track"><div class="adv-bat-fill" id="adv-bat1-fill"></div></div>
+          </div>
+          <div class="adv-bat-item">
+            <div class="adv-bat-top">
+              <span class="hud-label">CELL B</span>
+              <span class="adv-bat-pct" id="adv-bat2-val">100%</span>
+            </div>
+            <div class="adv-bat-track"><div class="adv-bat-fill" id="adv-bat2-fill"></div></div>
+          </div>
+        </div>
+        <div class="l2-metrics-grid">
+          <div class="l2-mini-box l3-mini-box">
+            <span class="mini-label" id="adv-stat1-label">SHUTTER</span>
+            <span class="mini-val" id="adv-stat1-val">OPEN</span>
+          </div>
+          <div class="l2-mini-box l3-mini-box">
+            <span class="mini-label" id="adv-stat2-label">TARGET PSI</span>
+            <span class="mini-val" id="adv-stat2-val">48–80</span>
+          </div>
+        </div>
+        <div class="hud-subrow">
+          <span class="status-pill" id="adv-status-pill">OPTIMAL</span>
+          <span class="target-hint" id="adv-sub-hint">Ready</span>
+        </div>
+      </section>
+
       <!-- LEVEL 1: Battery 2 Indicator -->
       <section class="hud-card battery-card" data-mode="level1" aria-label="Steam Battery Cell B">
         <div class="hud-card-header">
@@ -228,6 +290,10 @@
         <span data-mode="level3">Hold &amp; Release <kbd>Space</kbd> / <kbd>Mouse</kbd> to Pump Bellows</span>
         <span data-mode="level3">Keep <strong>50–78 PSI</strong> when Shutter is <strong>OPEN</strong> · Dodge Crusts</span>
 
+        <span data-mode="advanced" id="adv-controls-hint-1"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / Arrows Move</span>
+        <span data-mode="advanced" id="adv-controls-hint-2"><kbd>Space</kbd> / <kbd>Click</kbd> Pump Bellows</span>
+        <span data-mode="advanced" id="adv-controls-hint-3"><kbd>Shift</kbd> Dash · <kbd>E</kbd> / Step on Valves &amp; Splitter</span>
+
         <div class="ribbon-actions">
           <button class="ribbon-btn l2-only-btn" id="btn-ribbon-pause" type="button">⏸ Pause</button>
           <button class="ribbon-btn" id="btn-hud-restart" type="button">↻ Restart</button>
@@ -236,48 +302,74 @@
 
       <!-- Main Menu Overlay -->
       <div class="overlay active" id="screen-menu" role="dialog" aria-modal="true" aria-labelledby="menu-title">
-        <div class="overlay-card menu-card">
-          <div class="eyebrow">GEOTHERMAL ENERGY &amp; PNEUMATICS</div>
-          <h1 id="menu-title">VENT-STEAM BELLOWS</h1>
-          <p class="subtitle">
-            Harness natural geyser steam and pressurized bellows airflow to keep both geothermal forge hearths burning bright!
+        <div class="overlay-card menu-card menu-card-wide">
+          <div class="eyebrow">GEOTHERMAL ENERGY &amp; PNEUMATICS · 10-LEVEL CAMPAIGN</div>
+          <h1 id="menu-title">GEYSER BELLOWS</h1>
+          <p class="subtitle menu-subtitle">
+            Master pneumatic bellows, split steam conduits, dual-battery dashes, and pressure control across 10 geothermal chambers!
           </p>
 
-          <div class="mission-grid">
-            <div class="mission-item">
-              <div class="mission-icon">🔥</div>
-              <div>
-                <strong>Stoke Both Hearths</strong>
-                <p>Keep West &amp; East Hearths at or above <b>550°C</b> for <b>30 seconds</b>. Don’t let either reach <b>0°C</b>!</p>
-              </div>
-            </div>
-            <div class="mission-item">
-              <div class="mission-icon">💨</div>
-              <div>
-                <strong>Compress the Bellows</strong>
-                <p>Move with <b>WASD / Arrows</b> near a bellows and press <b>Space</b> or <b>Click</b> to pump air pressure.</p>
-              </div>
-            </div>
-            <div class="mission-item">
-              <div class="mission-icon">🔋</div>
-              <div>
-                <strong>Charge Steam Cells</strong>
-                <p>Stand near erupting <b>Geysers</b> to recharge <b>Cell A &amp; B</b> for boosted airflow &amp; slower heat loss.</p>
-              </div>
-            </div>
+          <div class="campaign-progress-bar">
+            <span id="menu-progress-text">Campaign Progress: 0 / 10 Levels Completed</span>
+            <span id="menu-total-score">Total Best Score: 0</span>
           </div>
 
-          <div class="level-selector-preview">
-            <span class="level-chip active">Level 1: Twin Forge Vents</span>
-            <span class="level-chip cryo">Level 2: Frozen Geyser Challenge</span>
-            <span class="level-chip geyser">Level 3: Geyser Bellows</span>
-            <span class="level-chip locked" title="Coming in future updates">Levels 4–10: Coming Soon</span>
+          <div class="level-select-grid" id="level-select-grid" aria-label="Level Selection">
+            <button class="level-tile" id="btn-start-level1" data-level="1" type="button">
+              <span class="lt-top"><span>LVL 1</span><span class="lt-diff easy">Easy</span></span>
+              <strong>Twin Forge Vents</strong>
+              <span class="lt-status" id="lt-status-1">PLAY</span>
+            </button>
+            <button class="level-tile" id="btn-select-level2" data-level="2" type="button">
+              <span class="lt-top"><span>LVL 2</span><span class="lt-diff med">Medium</span></span>
+              <strong>Frozen Geyser</strong>
+              <span class="lt-status" id="lt-status-2">PLAY</span>
+            </button>
+            <button class="level-tile" id="btn-select-level3" data-level="3" type="button">
+              <span class="lt-top"><span>LVL 3</span><span class="lt-diff med">Medium</span></span>
+              <strong>Geyser Bellows</strong>
+              <span class="lt-status" id="lt-status-3">PLAY</span>
+            </button>
+            <button class="level-tile" id="btn-select-level4" data-level="4" type="button">
+              <span class="lt-top"><span>LVL 4</span><span class="lt-diff med">Medium</span></span>
+              <strong>Split Steam Path</strong>
+              <span class="lt-status" id="lt-status-4">PLAY</span>
+            </button>
+            <button class="level-tile" id="btn-select-level5" data-level="5" type="button">
+              <span class="lt-top"><span>LVL 5</span><span class="lt-diff med">Medium</span></span>
+              <strong>Battery Challenge</strong>
+              <span class="lt-status" id="lt-status-5">PLAY</span>
+            </button>
+            <button class="level-tile" id="btn-select-level6" data-level="6" type="button">
+              <span class="lt-top"><span>LVL 6</span><span class="lt-diff hard">Hard</span></span>
+              <strong>Geyser Timing</strong>
+              <span class="lt-status" id="lt-status-6">PLAY</span>
+            </button>
+            <button class="level-tile" id="btn-select-level7" data-level="7" type="button">
+              <span class="lt-top"><span>LVL 7</span><span class="lt-diff hard">Hard</span></span>
+              <strong>Triple Hearth</strong>
+              <span class="lt-status" id="lt-status-7">PLAY</span>
+            </button>
+            <button class="level-tile" id="btn-select-level8" data-level="8" type="button">
+              <span class="lt-top"><span>LVL 8</span><span class="lt-diff hard">Hard</span></span>
+              <strong>Pressure Control</strong>
+              <span class="lt-status" id="lt-status-8">PLAY</span>
+            </button>
+            <button class="level-tile" id="btn-select-level9" data-level="9" type="button">
+              <span class="lt-top"><span>LVL 9</span><span class="lt-diff vhard">Very Hard</span></span>
+              <strong>Extreme Basin</strong>
+              <span class="lt-status" id="lt-status-9">PLAY</span>
+            </button>
+            <button class="level-tile boss-tile" id="btn-select-level10" data-level="10" type="button">
+              <span class="lt-top"><span>LVL 10</span><span class="lt-diff extreme">Extreme</span></span>
+              <strong>Geyser Master</strong>
+              <span class="lt-status" id="lt-status-10">FINAL</span>
+            </button>
           </div>
 
           <div class="overlay-actions">
-            <button class="btn btn-primary" id="btn-start-level1" type="button">Start Level 1</button>
-            <button class="btn btn-cryo" id="btn-select-level2" type="button">Level 2: Frozen Geyser</button>
-            <button class="btn btn-geyser" id="btn-select-level3" type="button">Level 3: Geyser Bellows</button>
+            <button class="btn btn-primary" id="btn-menu-continue" type="button">Play Next Level (Level 1)</button>
+            <button class="btn btn-secondary btn-sm" id="btn-reset-save" type="button" title="Reset saved campaign progress">Reset Progress</button>
           </div>
         </div>
       </div>
@@ -405,6 +497,7 @@
           </div>
 
           <div class="overlay-actions">
+            <button class="btn btn-geyser" id="btn-complete-next" type="button">Next Level (Level 2)</button>
             <button class="btn btn-primary" id="btn-complete-restart" type="button">Play Level 1 Again</button>
             <button class="btn btn-secondary" id="btn-complete-menu" type="button">Main Menu</button>
           </div>
@@ -440,6 +533,7 @@
           </div>
 
           <div class="overlay-actions">
+            <button class="btn btn-geyser" id="btn-complete-l2-next" type="button">Next Level (Level 3)</button>
             <button class="btn btn-cryo" id="btn-complete-l2-restart" type="button">Play Level 2 Again</button>
             <button class="btn btn-secondary" id="btn-complete-l2-menu" type="button">Main Menu</button>
           </div>
@@ -482,17 +576,86 @@
         </div>
       </div>
 
-      <!-- Level 4 Coming Soon Overlay (target for Level 3 Next Level button) -->
-      <div class="overlay" id="screen-level4-soon" role="dialog" aria-modal="true" aria-labelledby="l4-soon-title">
-        <div class="overlay-card">
-          <div class="eyebrow">NEXT ADVENTURE</div>
-          <h2 id="l4-soon-title">Level 4 — Coming Soon!</h2>
-          <p class="subtitle">
-            You've mastered Levels 1–3 of VENT-STEAM BELLOWS. Levels 4–10 are scheduled for upcoming updates!
-          </p>
+      <!-- Dynamic Level Briefing Overlay (Levels 4-10) -->
+      <div class="overlay" id="screen-level-briefing" role="dialog" aria-modal="true" aria-labelledby="briefing-title">
+        <div class="overlay-card briefing-card">
+          <div class="eyebrow geyser-text" id="briefing-eyebrow">LEVEL 4 · DIFFICULTY: MEDIUM</div>
+          <h2 id="briefing-title">SPLIT STEAM PATH</h2>
+          <p class="subtitle" id="briefing-subtitle">Briefing description.</p>
+          <div class="mission-grid" id="briefing-tips"></div>
           <div class="overlay-actions">
-            <button class="btn btn-geyser" id="btn-l4soon-replay3" type="button">Play Level 3 Again</button>
-            <button class="btn btn-secondary" id="btn-l4soon-menu" type="button">Main Menu</button>
+            <button class="btn btn-geyser" id="btn-briefing-start" type="button">Start Level 4</button>
+            <button class="btn btn-secondary" id="btn-briefing-menu" type="button">Main Menu</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Levels 4-9 Completion Overlay -->
+      <div class="overlay" id="screen-complete-adv" role="dialog" aria-modal="true" aria-labelledby="complete-adv-title">
+        <div class="overlay-card complete-card">
+          <div class="eyebrow success-text" id="complete-adv-eyebrow">SYSTEM STABILIZED</div>
+          <h2 id="complete-adv-title">LEVEL 4 COMPLETE!</h2>
+          <p class="subtitle" id="complete-adv-subtitle">Great job!</p>
+
+          <div class="results-grid">
+            <div class="result-stat">
+              <span class="result-label">FINAL SCORE</span>
+              <span class="result-value" id="complete-adv-score">0</span>
+            </div>
+            <div class="result-stat">
+              <span class="result-label">ELAPSED TIME</span>
+              <span class="result-value" id="complete-adv-time">00:00</span>
+            </div>
+            <div class="result-stat">
+              <span class="result-label" id="complete-adv-stat3-label">BELLOWS PUMPS</span>
+              <span class="result-value" id="complete-adv-stat3-val">0</span>
+            </div>
+          </div>
+
+          <div class="edu-note" id="complete-adv-note">
+            <strong>Science Takeaway:</strong> Balanced geothermal distribution maximizes work output!
+          </div>
+
+          <div class="overlay-actions">
+            <button class="btn btn-geyser" id="btn-complete-adv-next" type="button">Next Level</button>
+            <button class="btn btn-primary" id="btn-complete-adv-restart" type="button">Play Again</button>
+            <button class="btn btn-secondary" id="btn-complete-adv-menu" type="button">Main Menu</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Level 10 Final Campaign Victory Overlay -->
+      <div class="overlay" id="screen-victory-final" role="dialog" aria-modal="true" aria-labelledby="victory-final-title">
+        <div class="overlay-card victory-final-card">
+          <div class="victory-crown" aria-hidden="true">🏆</div>
+          <div class="eyebrow victory-eyebrow">ALL 10 LEVELS CONQUERED · CAMPAIGN COMPLETE</div>
+          <h2 id="victory-final-title">ULTIMATE GEYSER MASTER!</h2>
+          <p class="subtitle victory-msg">
+            <strong>Congratulations!</strong> You tamed the Grand Caldera Reactor and mastered every pneumatic, thermal, and pressure challenge in <b>Geyser Bellows</b>!
+          </p>
+
+          <div class="results-grid">
+            <div class="result-stat">
+              <span class="result-label">LEVEL 10 SCORE</span>
+              <span class="result-value" id="victory-l10-score">0</span>
+            </div>
+            <div class="result-stat">
+              <span class="result-label">LEVEL 10 TIME</span>
+              <span class="result-value" id="victory-l10-time">00:00</span>
+            </div>
+            <div class="result-stat">
+              <span class="result-label">CAMPAIGN TOTAL</span>
+              <span class="result-value" id="victory-total-score">0</span>
+            </div>
+          </div>
+
+          <div class="edu-note">
+            <strong>Master Engineer Certification:</strong> From twin forge bellows and cryo-chambers to split conduits, dual-battery steam jets, and overload regulation, you kept the geothermal basin in perfect balance!
+          </div>
+
+          <div class="overlay-actions">
+            <button class="btn btn-primary" id="btn-victory-replay10" type="button">Play Level 10 Again</button>
+            <button class="btn btn-geyser" id="btn-victory-menu" type="button">Main Menu</button>
           </div>
         </div>
       </div>
