@@ -39,4 +39,24 @@ An educational 2D HTML5 Canvas game exploring **geothermal steam energy, pneumat
 - `index.html` — Page layout, multi-mode telemetry HUD (pressure dial, hearth/target bars, dual batteries, timer/score), 10-level menu, briefing, completion, victory, and game-over overlays.
 - `style.css` — Geothermal steampunk styling, responsive HUD grid, 10-level campaign selector, and modal dialogs.
 - `game.js` — `LEVELS` registry (`1`–`10`), `localStorage` save system, procedural Web Audio SFX (`AudioFX`), particle engine (`ParticleSystem`), entity classes, and `VentSteamBellowsGame`.
-- `README.md` — Game overview, controls, and 10-level guide.
+- `README.md` — Game overview, controls, and 10-level guide.  ## Technology and Game Systems
+
+### Core Technology
+- HTML5 Canvas for 2D game rendering.
+- JavaScript for game logic and player interactions.
+- CSS for styling and user interface.
+
+### Game Systems
+- Geothermal steam energy management.
+- Pneumatic air pressure control.
+- Steam distribution mechanics.
+- Battery storage management.
+- Forge combustion challenges.
+
+### Progress Tracking
+- 10 campaign levels.
+- Browser-based progress saving.
+- Best scores and audio preferences saved using localStorage.
+
+### Project Goal
+The goal of this game is to introduce geothermal energy concepts through interactive gameplay and level-based challenges.
