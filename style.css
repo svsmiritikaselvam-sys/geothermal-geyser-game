@@ -1271,4 +1271,13 @@ button:active {
 .game-tagline,
 .game-status-message {
     transition: all 0.3s ease-in-out;
+}.game-container {
+    box-sizing: border-box;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.game-container * {
+    box-sizing: border-box;
 }
