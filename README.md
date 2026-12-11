@@ -90,4 +90,8 @@ The goal of this game is to introduce geothermal energy concepts through interac
 - Visual Studio Code## Project Overview
 Antigravity is an interactive geothermal geyser game.
 Players complete different levels by managing pressure,
-operating mechanisms, and overcoming challenges.
+operating mechanisms, and overcoming challenges.## Level Progression
+- Players start from Level 1.
+- Each level introduces new challenges.
+- Difficulty increases with progression.
+- Players must complete objectives to unlock the next level.
