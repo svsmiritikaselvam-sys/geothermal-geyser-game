@@ -1340,4 +1340,10 @@ button:disabled {
 .game-tagline {
     overflow-wrap: break-word;
     max-width: 100%;
+}sss* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
 }
