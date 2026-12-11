@@ -1286,4 +1286,12 @@ button:active {
     font-size: 16px;
     font-weight: 600;
     opacity: 0.85;
+}button {
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }
