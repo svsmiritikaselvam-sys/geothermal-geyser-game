@@ -1305,4 +1305,12 @@ button:disabled {
     outline: 3px solid #f59e0b;
     outline-offset: 4px;
     border-radius: 6px;
+}.game-tagline {
+    letter-spacing: 0.5px;
+    word-spacing: 2px;
+}
+
+.game-status-message p {
+    font-size: 1rem;
+    font-weight: 500;
 }
