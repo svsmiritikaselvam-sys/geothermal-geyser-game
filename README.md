@@ -72,4 +72,9 @@ The goal of this game is to introduce geothermal energy concepts through interac
 - Monitor the steam pressure.
 - Activate the geyser mechanisms.
 - Avoid obstacles.
-- Complete each level to progress.
+- Complete each level to progress.## Game Objectives
+- Understand geothermal energy.
+- Control steam pressure.
+- Manage geyser pressure safely.
+- Solve challenges in each level.
+- Complete all 10 levels.
