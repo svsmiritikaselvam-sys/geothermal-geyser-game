@@ -108,4 +108,8 @@ operating mechanisms, and overcoming challenges.## Level Progression
 - Challenging pressure-control tasks.
 - Multiple levels with unique objectives.
 - Real-time gameplay feedback.
-- Progressive difficulty.
+- Progressive difficulty.## How to Run
+1. Clone the GitHub repository.
+2. Open the project folder.
+3. Launch the game in a web browser.
+4. Start playing from Level 1.
