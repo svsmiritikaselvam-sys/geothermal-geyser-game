@@ -124,4 +124,8 @@ operating mechanisms, and overcoming challenges.## Level Progression
 - Monitor the pressure level.
 - Maintain pressure within the target range.
 - Use pressure-control mechanisms.
-- Avoid excessive pressure buildup.
+- Avoid excessive pressure buildup.## Obstacles and Challenges
+- Navigate through gameplay obstacles.
+- Manage changing pressure conditions.
+- Complete level-specific challenges.
+- Improve timing and control skills.
