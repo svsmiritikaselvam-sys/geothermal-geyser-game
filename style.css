@@ -1227,4 +1227,10 @@ button:active {
     button {
         max-width: 100%;
     }
+}.game-title {
+    text-align: center;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
 }
