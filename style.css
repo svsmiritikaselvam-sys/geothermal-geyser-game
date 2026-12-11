@@ -1301,4 +1301,8 @@ button:disabled {
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
     }
+}button:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 4px;
+    border-radius: 6px;
 }
