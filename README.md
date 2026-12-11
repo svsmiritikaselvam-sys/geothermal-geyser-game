@@ -77,4 +77,9 @@ The goal of this game is to introduce geothermal energy concepts through interac
 - Control steam pressure.
 - Manage geyser pressure safely.
 - Solve challenges in each level.
-- Complete all 10 levels.
+- Complete all 10 levels.## Educational Purpose
+- Learn about geothermal energy.
+- Understand steam generation.
+- Explore pressure management.
+- Learn through interactive gameplay.
+- Develop problem-solving skills.
