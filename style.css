@@ -1319,4 +1319,9 @@ button:disabled {
 
 .game-tagline {
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}.game-section {
+    padding: 20px;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 1200px;
 }
