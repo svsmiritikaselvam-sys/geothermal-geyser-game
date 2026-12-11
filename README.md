@@ -128,4 +128,9 @@ operating mechanisms, and overcoming challenges.## Level Progression
 - Navigate through gameplay obstacles.
 - Manage changing pressure conditions.
 - Complete level-specific challenges.
-- Improve timing and control skills.
+- Improve timing and control skills.## Project Goals
+- Create an engaging geothermal game.
+- Improve player interaction.
+- Provide challenging gameplay.
+- Demonstrate geothermal concepts.
+- Build an enjoyable learning experience.
