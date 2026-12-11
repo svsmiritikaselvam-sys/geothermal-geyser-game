@@ -94,4 +94,8 @@ operating mechanisms, and overcoming challenges.## Level Progression
 - Players start from Level 1.
 - Each level introduces new challenges.
 - Difficulty increases with progression.
-- Players must complete objectives to unlock the next level.
+- Players must complete objectives to unlock the next level.## System Requirements
+- A modern web browser.
+- Internet connection.
+- Keyboard for game controls.
+- A device supporting JavaScript.
