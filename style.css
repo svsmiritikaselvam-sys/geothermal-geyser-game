@@ -1336,4 +1336,8 @@ button:disabled {
     button {
         min-height: 44px;
     }
+}.game-title,
+.game-tagline {
+    overflow-wrap: break-word;
+    max-width: 100%;
 }
