@@ -98,4 +98,9 @@ operating mechanisms, and overcoming challenges.## Level Progression
 - A modern web browser.
 - Internet connection.
 - Keyboard for game controls.
-- A device supporting JavaScript.
+- A device supporting JavaScript.## Future Enhancements
+- Introduce improved game animations.
+- Enhance user interface design.
+- Add new gameplay challenges.
+- Improve performance.
+- Expand interactive features.
