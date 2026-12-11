@@ -1233,4 +1233,12 @@ button:active {
     letter-spacing: 2px;
     text-transform: uppercase;
     margin-bottom: 15px;
+}.game-card {
+    border-radius: 14px;
+    padding: 16px;
+    transition: box-shadow 0.2s ease;
+}
+
+.game-card:hover {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
 }
