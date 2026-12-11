@@ -116,4 +116,8 @@ operating mechanisms, and overcoming challenges.## Level Progression
 - Continuous game improvements.
 - Regular testing of gameplay.
 - Level design improvements.
-- Bug fixes and performance updates.
+- Bug fixes and performance updates.## Level Design
+- Each level has a unique challenge.
+- Players must manage pressure carefully.
+- Obstacles increase gameplay difficulty.
+- Each stage tests player skills.
