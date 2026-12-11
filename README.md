@@ -112,4 +112,8 @@ operating mechanisms, and overcoming challenges.## Level Progression
 1. Clone the GitHub repository.
 2. Open the project folder.
 3. Launch the game in a web browser.
-4. Start playing from Level 1.
+4. Start playing from Level 1.## Development Notes
+- Continuous game improvements.
+- Regular testing of gameplay.
+- Level design improvements.
+- Bug fixes and performance updates.
