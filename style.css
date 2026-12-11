@@ -1217,4 +1217,14 @@ button:hover {
 
 button:active {
     transform: scale(0.98);
+}@media (max-width: 600px) {
+    .game-tagline {
+        width: 90%;
+        font-size: 14px;
+        padding: 10px;
+    }
+
+    button {
+        max-width: 100%;
+    }
 }
