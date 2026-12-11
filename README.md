@@ -82,4 +82,9 @@ The goal of this game is to introduce geothermal energy concepts through interac
 - Understand steam generation.
 - Explore pressure management.
 - Learn through interactive gameplay.
-- Develop problem-solving skills.
+- Develop problem-solving skills.## Technologies Used
+- HTML
+- CSS
+- JavaScript
+- GitHub
+- Visual Studio Code
