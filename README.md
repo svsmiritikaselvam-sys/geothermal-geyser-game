@@ -59,4 +59,7 @@ An educational 2D HTML5 Canvas game exploring **geothermal steam energy, pneumat
 - Best scores and audio preferences saved using localStorage.
 
 ### Project Goal
-The goal of this game is to introduce geothermal energy concepts through interactive gameplay and level-based challenges.
+The goal of this game is to introduce geothermal energy concepts through interactive gameplay and level-based challenges.## Project Development
+- Improved geothermal geyser gameplay.
+- Added level progression.
+- Updated game documentation.
