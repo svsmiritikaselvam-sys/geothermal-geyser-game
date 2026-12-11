@@ -67,4 +67,9 @@ The goal of this game is to introduce geothermal energy concepts through interac
 - Steam pressure management.
 - Pneumatic air pressure mechanics.
 - Interactive gameplay challenges.
-- Level progression system.
+- Level progression system.## Game Controls
+- Use keyboard controls to move the player.
+- Monitor the steam pressure.
+- Activate the geyser mechanisms.
+- Avoid obstacles.
+- Complete each level to progress.
