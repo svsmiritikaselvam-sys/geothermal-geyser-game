@@ -1261,4 +1261,10 @@ button:active {
 
 .game-tagline {
     line-height: 1.6;
+}.game-status-message {
+    text-align: center;
+    line-height: 1.6;
+    padding: 12px;
+    margin: 12px auto;
+    max-width: 600px;
 }
