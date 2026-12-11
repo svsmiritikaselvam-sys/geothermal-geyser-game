@@ -1183,4 +1183,14 @@ textarea:focus-visible {
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
     }
+}.game-tagline {
+    text-align: center;
+    margin: 15px auto;
+    padding: 12px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.game-tagline p {
+    margin: 6px 0;
 }
