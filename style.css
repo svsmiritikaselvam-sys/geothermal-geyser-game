@@ -1267,4 +1267,8 @@ button:active {
     padding: 12px;
     margin: 12px auto;
     max-width: 600px;
+}.game-card,
+.game-tagline,
+.game-status-message {
+    transition: all 0.3s ease-in-out;
 }
