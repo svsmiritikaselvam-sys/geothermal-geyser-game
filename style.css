@@ -1328,4 +1328,12 @@ button:disabled {
     max-width: 100%;
     height: auto;
     display: block;
+}button {
+    touch-action: manipulation;
+}
+
+@media (max-width: 600px) {
+    button {
+        min-height: 44px;
+    }
 }
