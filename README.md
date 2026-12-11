@@ -120,4 +120,8 @@ operating mechanisms, and overcoming challenges.## Level Progression
 - Each level has a unique challenge.
 - Players must manage pressure carefully.
 - Obstacles increase gameplay difficulty.
-- Each stage tests player skills.
+- Each stage tests player skills.## Pressure Management
+- Monitor the pressure level.
+- Maintain pressure within the target range.
+- Use pressure-control mechanisms.
+- Avoid excessive pressure buildup.
