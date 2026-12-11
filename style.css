@@ -1254,4 +1254,11 @@ button:active {
 
 .game-tagline {
     animation: fadeInGame 0.6s ease-in-out;
+}button:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 3px;
+}
+
+.game-tagline {
+    line-height: 1.6;
 }
