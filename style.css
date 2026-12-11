@@ -1280,4 +1280,10 @@ button:active {
 
 .game-container * {
     box-sizing: border-box;
+}.game-loading {
+    text-align: center;
+    padding: 20px;
+    font-size: 16px;
+    font-weight: 600;
+    opacity: 0.85;
 }
