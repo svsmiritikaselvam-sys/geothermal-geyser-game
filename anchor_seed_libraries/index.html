@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anchor Seed Libraries</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="game">
+        <header>
+            <h1>🌱 Anchor Seed Libraries</h1>
+            <p>Anchor the world. Restore the seeds.</p>
+        </header>
+
+        <section class="hud">
+            <span id="level">Level 1</span>
+            <span id="phase">Phase 1 / 3</span>
+            <span id="moves">Moves: 12</span>
+        </section>
+
+        <section class="instructions" id="message">
+            Match each seed to its correct soil.
+            Select an object and press Anchor before shifting.
+        </section>
+
+        <canvas id="gameCanvas" width="700" height="420"></canvas>
+
+        <section class="controls">
+            <button id="anchorBtn">⚓ Anchor</button>
+            <button id="shiftBtn">↔ Shift Scene</button>
+            <button id="restartBtn">↻ Restart</button>
+            <button id="nextBtn">Next Phase ➜</button>
+            
+        </section>
+
+        <section class="progress">
+            <span id="progress">Collection: 0 / 3</span>
+            <span id="status">Restore the collection!</span>
+        </section>
+    </main>
+
+    <script src="game.js"></script>
+</body>
+</html>
